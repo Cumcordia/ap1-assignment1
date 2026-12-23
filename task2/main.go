@@ -8,7 +8,7 @@ import (
 )
 
 func Tokenize(s string) []string {
-	return strings.FieldsFunc(strings.ToLower(s), func(r rune) bool{
+	return strings.FieldsFunc(strings.ToLower(s), func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
 	})
 }
@@ -36,7 +36,7 @@ func Search(index map[string][]int, query string) []int {
 	if len(words) == 0 {
 		return result
 	}
- 
+
 	for _, id := range index[words[0]] {
 		inAll := true
 		for _, word := range words[1:] {
@@ -63,7 +63,7 @@ func TopWords(index map[string][]int, n int) []string {
 		}
 		return strings.Compare(a, b)
 	})
- 
+
 	n = max(0, min(n, len(words)))
 	top := make([]string, 0, n)
 	for _, word := range words[:n] {
@@ -82,7 +82,7 @@ func main() {
 		6: "Go Concurrency Patterns",
 	}
 	index := BuildIndex(titles)
- 
+
 	fmt.Println("distinct words:", len(index))
 	fmt.Println(`index["go"]:`, index["go"])
 	for _, q := range []string{"go concurrency", "WEB", "gin, go!", "rust", " "} {
